@@ -1,0 +1,576 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Device is already configured"
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "not_heat_pump": "The device does not report itself as an air to water heat pump",
+            "unknown": "Unexpected error"
+        },
+        "step": {
+            "user": {
+                "title": "Rotenso Aquami",
+                "data": {
+                    "device_id": "Modbus device ID",
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "device_id": "The Modbus address of the hydraulic module, set with its DIP switches.",
+                    "host": "The hostname or IP address of the Modbus TCP gateway on the heat pump's RS485 bus (H1/H2).",
+                    "port": "The Modbus TCP port of the gateway."
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "update_failed": {
+            "message": "Error communicating with {host}: {error}"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "zone1": {
+                "name": "Zone 1"
+            },
+            "hot_water": {
+                "name": "Hot water"
+            },
+            "zone1_room_control": {
+                "name": "Zone 1 room control"
+            },
+            "zone2": {
+                "name": "Zone 2"
+            },
+            "running": {
+                "name": "Running"
+            },
+            "compressor": {
+                "name": "Compressor"
+            },
+            "defrost": {
+                "name": "Defrost"
+            },
+            "backup_heater_1": {
+                "name": "Backup heater 1"
+            },
+            "backup_heater_2": {
+                "name": "Backup heater 2"
+            },
+            "tank_heater": {
+                "name": "Tank heater"
+            },
+            "auxiliary_heat_source": {
+                "name": "Auxiliary heat source"
+            },
+            "internal_pump": {
+                "name": "Internal pump"
+            },
+            "external_pump": {
+                "name": "External pump"
+            },
+            "return_pump": {
+                "name": "Hot water return pump"
+            },
+            "mixing_pump": {
+                "name": "Mixing pump"
+            },
+            "solar_pump": {
+                "name": "Solar pump"
+            },
+            "three_way_valve": {
+                "name": "3-way valve SV1"
+            },
+            "zone1_curve_enabled": {
+                "name": "Zone 1 climate curve active"
+            },
+            "zone2_curve_enabled": {
+                "name": "Zone 2 climate curve active"
+            },
+            "silent_mode": {
+                "name": "Silent mode"
+            },
+            "eco": {
+                "name": "ECO mode"
+            },
+            "disinfection": {
+                "name": "Disinfection"
+            },
+            "dhw_recirculation": {
+                "name": "Hot water recirculation"
+            },
+            "holiday_away": {
+                "name": "Holiday away"
+            },
+            "holiday_home": {
+                "name": "Holiday home"
+            },
+            "anti_freeze": {
+                "name": "Anti-freeze"
+            },
+            "tank_anti_freeze": {
+                "name": "Tank anti-freeze"
+            },
+            "oil_return": {
+                "name": "Oil return"
+            },
+            "thermostat_heating": {
+                "name": "Room thermostat heating request"
+            },
+            "thermostat_cooling": {
+                "name": "Room thermostat cooling request"
+            },
+            "water_heating_enabled": {
+                "name": "Hot water enabled"
+            },
+            "heating_enabled": {
+                "name": "Heating enabled"
+            },
+            "cooling_enabled": {
+                "name": "Cooling enabled"
+            },
+            "smart_grid": {
+                "name": "Smart grid enabled"
+            }
+        },
+        "sensor": {
+            "outdoor_temperature": {
+                "name": "Outdoor temperature"
+            },
+            "water_inlet_temperature": {
+                "name": "Water inlet temperature"
+            },
+            "water_outlet_temperature": {
+                "name": "Water outlet temperature"
+            },
+            "total_water_outlet_temperature": {
+                "name": "Total water outlet temperature"
+            },
+            "tank_temperature": {
+                "name": "Hot water tank temperature"
+            },
+            "room_temperature": {
+                "name": "Room temperature"
+            },
+            "zone2_water_temperature": {
+                "name": "Zone 2 water temperature"
+            },
+            "buffer_tank_upper_temperature": {
+                "name": "Buffer tank upper temperature"
+            },
+            "buffer_tank_lower_temperature": {
+                "name": "Buffer tank lower temperature"
+            },
+            "discharge_temperature": {
+                "name": "Compressor discharge temperature"
+            },
+            "suction_temperature": {
+                "name": "Compressor suction temperature"
+            },
+            "condenser_temperature": {
+                "name": "Condenser temperature"
+            },
+            "refrigerant_liquid_temperature": {
+                "name": "Refrigerant liquid temperature"
+            },
+            "refrigerant_gas_temperature": {
+                "name": "Refrigerant gas temperature"
+            },
+            "module_temperature": {
+                "name": "Inverter module temperature"
+            },
+            "zone1_water_setpoint": {
+                "name": "Zone 1 water set point"
+            },
+            "zone1_curve_target": {
+                "name": "Zone 1 curve water target"
+            },
+            "zone2_water_setpoint": {
+                "name": "Zone 2 water set point"
+            },
+            "zone2_curve_target": {
+                "name": "Zone 2 curve water target"
+            },
+            "tank_setpoint": {
+                "name": "Hot water tank set point"
+            },
+            "room_setpoint": {
+                "name": "Room set point"
+            },
+            "zone1_curve": {
+                "name": "Zone 1 climate curve"
+            },
+            "zone2_curve": {
+                "name": "Zone 2 climate curve"
+            },
+            "compressor_frequency": {
+                "name": "Compressor frequency"
+            },
+            "target_frequency": {
+                "name": "Compressor target frequency"
+            },
+            "fan_speed": {
+                "name": "Fan speed"
+            },
+            "expansion_valve": {
+                "name": "Expansion valve opening"
+            },
+            "water_flow": {
+                "name": "Water flow"
+            },
+            "heat_output": {
+                "name": "Heat output"
+            },
+            "outdoor_current": {
+                "name": "Outdoor unit current"
+            },
+            "outdoor_voltage": {
+                "name": "Outdoor unit voltage"
+            },
+            "outdoor_apparent_power": {
+                "name": "Outdoor unit apparent power"
+            },
+            "compressor_hours": {
+                "name": "Compressor operating time"
+            },
+            "sg_max_hours": {
+                "name": "Smart grid maximum heating time"
+            },
+            "dhw_restart_difference": {
+                "name": "Hot water restart difference"
+            },
+            "dhw_heat_pump_max_time": {
+                "name": "Hot water heat pump maximum time"
+            },
+            "disinfection_temperature": {
+                "name": "Disinfection temperature"
+            },
+            "tank_heater_delay": {
+                "name": "Tank heater delay"
+            },
+            "tank_heater_outdoor_on": {
+                "name": "Tank heater outdoor temperature"
+            },
+            "heating_outdoor_max": {
+                "name": "Heating maximum outdoor temperature"
+            },
+            "heating_outdoor_min": {
+                "name": "Heating minimum outdoor temperature"
+            },
+            "backup_heater_outdoor_on": {
+                "name": "Backup heater outdoor temperature"
+            },
+            "backup_heater_delay": {
+                "name": "Backup heater delay"
+            },
+            "backup_heater_1_power": {
+                "name": "Backup heater 1 power"
+            },
+            "backup_heater_2_power": {
+                "name": "Backup heater 2 power"
+            },
+            "tank_heater_power": {
+                "name": "Tank heater power"
+            },
+            "curve9_cold_water": {
+                "name": "Curve 9 water temperature (cold)"
+            },
+            "curve9_warm_water": {
+                "name": "Curve 9 water temperature (warm)"
+            },
+            "curve9_cold_outdoor": {
+                "name": "Curve 9 outdoor temperature (cold)"
+            },
+            "curve9_warm_outdoor": {
+                "name": "Curve 9 outdoor temperature (warm)"
+            },
+            "operating_mode": {
+                "name": "Operating mode",
+                "state": {
+                    "off": "Off",
+                    "cooling": "Cooling",
+                    "heating": "Heating"
+                }
+            },
+            "mode_setting": {
+                "name": "Mode setting",
+                "state": {
+                    "auto": "Auto",
+                    "cool": "Cool",
+                    "heat": "Heat"
+                }
+            },
+            "fast_dhw": {
+                "name": "Fast hot water",
+                "state": {
+                    "none": "Not forced",
+                    "on": "Forced on",
+                    "off": "Forced off"
+                }
+            },
+            "forced_tank_heater": {
+                "name": "Forced tank heater",
+                "state": {
+                    "none": "Not forced",
+                    "on": "Forced on",
+                    "off": "Forced off"
+                }
+            },
+            "forced_backup_heater": {
+                "name": "Forced backup heater",
+                "state": {
+                    "none": "Not forced",
+                    "on": "Forced on",
+                    "off": "Forced off"
+                }
+            },
+            "electricity": {
+                "name": "Electricity price signal",
+                "state": {
+                    "free": "Free",
+                    "normal": "Normal",
+                    "high_price": "High price"
+                }
+            },
+            "fault": {
+                "name": "Fault",
+                "state": {
+                    "none": "No fault",
+                    "e0": "E0: Water flow fault (E8 three times)",
+                    "e1": "E1: Phase loss or neutral and live reversed",
+                    "e2": "E2: Controller to hydraulic module communication fault",
+                    "e3": "E3: Total water outlet sensor (T1) fault",
+                    "e4": "E4: Tank sensor (T5) fault",
+                    "e5": "E5: Condenser outlet refrigerant sensor (T3) fault",
+                    "e6": "E6: Outdoor temperature sensor (T4) fault",
+                    "e7": "E7: Buffer tank upper sensor (Tbt1) fault",
+                    "e8": "E8: Water flow failure",
+                    "e9": "E9: Compressor suction sensor (Th) fault",
+                    "ea": "EA: Compressor discharge sensor (Tp) fault",
+                    "eb": "Eb: Solar sensor (Tsolar) fault",
+                    "ec": "Ec: Buffer tank lower sensor (Tbt2) fault",
+                    "ed": "Ed: Water inlet sensor (Tw_in) fault",
+                    "ee": "EE: Hydraulic module EEPROM fault",
+                    "p0": "P0: Low pressure protection",
+                    "p1": "P1: High pressure protection",
+                    "p3": "P3: Compressor overcurrent protection",
+                    "p4": "P4: Discharge temperature too high",
+                    "p5": "P5: Water inlet to outlet difference too high",
+                    "p6": "P6: Inverter module protection",
+                    "pb": "Pb: Anti-freeze protection",
+                    "pd": "Pd: Condenser outlet temperature too high",
+                    "pp": "PP: Water inlet warmer than outlet in heating",
+                    "h0": "H0: Hydraulic module to PCB B communication fault",
+                    "h1": "H1: Inverter PCB A to PCB B communication fault",
+                    "h2": "H2: Refrigerant liquid sensor (T2) fault",
+                    "h3": "H3: Refrigerant gas sensor (T2B) fault",
+                    "h4": "H4: L0/L1 protection three times",
+                    "h5": "H5: Room sensor (Ta) fault",
+                    "h6": "H6: DC fan motor fault",
+                    "h7": "H7: Main circuit voltage protection",
+                    "h8": "H8: Pressure sensor fault",
+                    "h9": "H9: Zone 2 water sensor (Tw2) fault",
+                    "ha": "HA: Water outlet sensor (Tw_out) fault",
+                    "hb": "Hb: PP three times and water outlet below 7 °C",
+                    "hd": "Hd: Master to slave communication fault",
+                    "he": "HE: Ta or room thermostat transfer board communication fault",
+                    "hf": "HF: Inverter board EEPROM fault",
+                    "hh": "HH: H6 ten times in 120 minutes",
+                    "hp": "HP: Low pressure in cooling three times in one hour",
+                    "c7": "C7: Inverter module temperature too high",
+                    "bh": "bH: PED board fault",
+                    "f1": "F1: DC bus low voltage",
+                    "l0": "L0: Compressor inverter module fault",
+                    "l1": "L1: DC bus low voltage (inverter)",
+                    "l2": "L2: DC bus high voltage",
+                    "l4": "L4: MCE fault",
+                    "l5": "L5: Zero speed protection",
+                    "l7": "L7: Phase sequence fault",
+                    "l8": "L8: Compressor frequency changed over 15 Hz in one second",
+                    "l9": "L9: Compressor frequency over 15 Hz from target"
+                }
+            },
+            "fault_1": {
+                "name": "Previous fault 1",
+                "state": {
+                    "none": "No fault",
+                    "e0": "E0: Water flow fault (E8 three times)",
+                    "e1": "E1: Phase loss or neutral and live reversed",
+                    "e2": "E2: Controller to hydraulic module communication fault",
+                    "e3": "E3: Total water outlet sensor (T1) fault",
+                    "e4": "E4: Tank sensor (T5) fault",
+                    "e5": "E5: Condenser outlet refrigerant sensor (T3) fault",
+                    "e6": "E6: Outdoor temperature sensor (T4) fault",
+                    "e7": "E7: Buffer tank upper sensor (Tbt1) fault",
+                    "e8": "E8: Water flow failure",
+                    "e9": "E9: Compressor suction sensor (Th) fault",
+                    "ea": "EA: Compressor discharge sensor (Tp) fault",
+                    "eb": "Eb: Solar sensor (Tsolar) fault",
+                    "ec": "Ec: Buffer tank lower sensor (Tbt2) fault",
+                    "ed": "Ed: Water inlet sensor (Tw_in) fault",
+                    "ee": "EE: Hydraulic module EEPROM fault",
+                    "p0": "P0: Low pressure protection",
+                    "p1": "P1: High pressure protection",
+                    "p3": "P3: Compressor overcurrent protection",
+                    "p4": "P4: Discharge temperature too high",
+                    "p5": "P5: Water inlet to outlet difference too high",
+                    "p6": "P6: Inverter module protection",
+                    "pb": "Pb: Anti-freeze protection",
+                    "pd": "Pd: Condenser outlet temperature too high",
+                    "pp": "PP: Water inlet warmer than outlet in heating",
+                    "h0": "H0: Hydraulic module to PCB B communication fault",
+                    "h1": "H1: Inverter PCB A to PCB B communication fault",
+                    "h2": "H2: Refrigerant liquid sensor (T2) fault",
+                    "h3": "H3: Refrigerant gas sensor (T2B) fault",
+                    "h4": "H4: L0/L1 protection three times",
+                    "h5": "H5: Room sensor (Ta) fault",
+                    "h6": "H6: DC fan motor fault",
+                    "h7": "H7: Main circuit voltage protection",
+                    "h8": "H8: Pressure sensor fault",
+                    "h9": "H9: Zone 2 water sensor (Tw2) fault",
+                    "ha": "HA: Water outlet sensor (Tw_out) fault",
+                    "hb": "Hb: PP three times and water outlet below 7 °C",
+                    "hd": "Hd: Master to slave communication fault",
+                    "he": "HE: Ta or room thermostat transfer board communication fault",
+                    "hf": "HF: Inverter board EEPROM fault",
+                    "hh": "HH: H6 ten times in 120 minutes",
+                    "hp": "HP: Low pressure in cooling three times in one hour",
+                    "c7": "C7: Inverter module temperature too high",
+                    "bh": "bH: PED board fault",
+                    "f1": "F1: DC bus low voltage",
+                    "l0": "L0: Compressor inverter module fault",
+                    "l1": "L1: DC bus low voltage (inverter)",
+                    "l2": "L2: DC bus high voltage",
+                    "l4": "L4: MCE fault",
+                    "l5": "L5: Zero speed protection",
+                    "l7": "L7: Phase sequence fault",
+                    "l8": "L8: Compressor frequency changed over 15 Hz in one second",
+                    "l9": "L9: Compressor frequency over 15 Hz from target"
+                }
+            },
+            "fault_2": {
+                "name": "Previous fault 2",
+                "state": {
+                    "none": "No fault",
+                    "e0": "E0: Water flow fault (E8 three times)",
+                    "e1": "E1: Phase loss or neutral and live reversed",
+                    "e2": "E2: Controller to hydraulic module communication fault",
+                    "e3": "E3: Total water outlet sensor (T1) fault",
+                    "e4": "E4: Tank sensor (T5) fault",
+                    "e5": "E5: Condenser outlet refrigerant sensor (T3) fault",
+                    "e6": "E6: Outdoor temperature sensor (T4) fault",
+                    "e7": "E7: Buffer tank upper sensor (Tbt1) fault",
+                    "e8": "E8: Water flow failure",
+                    "e9": "E9: Compressor suction sensor (Th) fault",
+                    "ea": "EA: Compressor discharge sensor (Tp) fault",
+                    "eb": "Eb: Solar sensor (Tsolar) fault",
+                    "ec": "Ec: Buffer tank lower sensor (Tbt2) fault",
+                    "ed": "Ed: Water inlet sensor (Tw_in) fault",
+                    "ee": "EE: Hydraulic module EEPROM fault",
+                    "p0": "P0: Low pressure protection",
+                    "p1": "P1: High pressure protection",
+                    "p3": "P3: Compressor overcurrent protection",
+                    "p4": "P4: Discharge temperature too high",
+                    "p5": "P5: Water inlet to outlet difference too high",
+                    "p6": "P6: Inverter module protection",
+                    "pb": "Pb: Anti-freeze protection",
+                    "pd": "Pd: Condenser outlet temperature too high",
+                    "pp": "PP: Water inlet warmer than outlet in heating",
+                    "h0": "H0: Hydraulic module to PCB B communication fault",
+                    "h1": "H1: Inverter PCB A to PCB B communication fault",
+                    "h2": "H2: Refrigerant liquid sensor (T2) fault",
+                    "h3": "H3: Refrigerant gas sensor (T2B) fault",
+                    "h4": "H4: L0/L1 protection three times",
+                    "h5": "H5: Room sensor (Ta) fault",
+                    "h6": "H6: DC fan motor fault",
+                    "h7": "H7: Main circuit voltage protection",
+                    "h8": "H8: Pressure sensor fault",
+                    "h9": "H9: Zone 2 water sensor (Tw2) fault",
+                    "ha": "HA: Water outlet sensor (Tw_out) fault",
+                    "hb": "Hb: PP three times and water outlet below 7 °C",
+                    "hd": "Hd: Master to slave communication fault",
+                    "he": "HE: Ta or room thermostat transfer board communication fault",
+                    "hf": "HF: Inverter board EEPROM fault",
+                    "hh": "HH: H6 ten times in 120 minutes",
+                    "hp": "HP: Low pressure in cooling three times in one hour",
+                    "c7": "C7: Inverter module temperature too high",
+                    "bh": "bH: PED board fault",
+                    "f1": "F1: DC bus low voltage",
+                    "l0": "L0: Compressor inverter module fault",
+                    "l1": "L1: DC bus low voltage (inverter)",
+                    "l2": "L2: DC bus high voltage",
+                    "l4": "L4: MCE fault",
+                    "l5": "L5: Zero speed protection",
+                    "l7": "L7: Phase sequence fault",
+                    "l8": "L8: Compressor frequency changed over 15 Hz in one second",
+                    "l9": "L9: Compressor frequency over 15 Hz from target"
+                }
+            },
+            "fault_3": {
+                "name": "Previous fault 3",
+                "state": {
+                    "none": "No fault",
+                    "e0": "E0: Water flow fault (E8 three times)",
+                    "e1": "E1: Phase loss or neutral and live reversed",
+                    "e2": "E2: Controller to hydraulic module communication fault",
+                    "e3": "E3: Total water outlet sensor (T1) fault",
+                    "e4": "E4: Tank sensor (T5) fault",
+                    "e5": "E5: Condenser outlet refrigerant sensor (T3) fault",
+                    "e6": "E6: Outdoor temperature sensor (T4) fault",
+                    "e7": "E7: Buffer tank upper sensor (Tbt1) fault",
+                    "e8": "E8: Water flow failure",
+                    "e9": "E9: Compressor suction sensor (Th) fault",
+                    "ea": "EA: Compressor discharge sensor (Tp) fault",
+                    "eb": "Eb: Solar sensor (Tsolar) fault",
+                    "ec": "Ec: Buffer tank lower sensor (Tbt2) fault",
+                    "ed": "Ed: Water inlet sensor (Tw_in) fault",
+                    "ee": "EE: Hydraulic module EEPROM fault",
+                    "p0": "P0: Low pressure protection",
+                    "p1": "P1: High pressure protection",
+                    "p3": "P3: Compressor overcurrent protection",
+                    "p4": "P4: Discharge temperature too high",
+                    "p5": "P5: Water inlet to outlet difference too high",
+                    "p6": "P6: Inverter module protection",
+                    "pb": "Pb: Anti-freeze protection",
+                    "pd": "Pd: Condenser outlet temperature too high",
+                    "pp": "PP: Water inlet warmer than outlet in heating",
+                    "h0": "H0: Hydraulic module to PCB B communication fault",
+                    "h1": "H1: Inverter PCB A to PCB B communication fault",
+                    "h2": "H2: Refrigerant liquid sensor (T2) fault",
+                    "h3": "H3: Refrigerant gas sensor (T2B) fault",
+                    "h4": "H4: L0/L1 protection three times",
+                    "h5": "H5: Room sensor (Ta) fault",
+                    "h6": "H6: DC fan motor fault",
+                    "h7": "H7: Main circuit voltage protection",
+                    "h8": "H8: Pressure sensor fault",
+                    "h9": "H9: Zone 2 water sensor (Tw2) fault",
+                    "ha": "HA: Water outlet sensor (Tw_out) fault",
+                    "hb": "Hb: PP three times and water outlet below 7 °C",
+                    "hd": "Hd: Master to slave communication fault",
+                    "he": "HE: Ta or room thermostat transfer board communication fault",
+                    "hf": "HF: Inverter board EEPROM fault",
+                    "hh": "HH: H6 ten times in 120 minutes",
+                    "hp": "HP: Low pressure in cooling three times in one hour",
+                    "c7": "C7: Inverter module temperature too high",
+                    "bh": "bH: PED board fault",
+                    "f1": "F1: DC bus low voltage",
+                    "l0": "L0: Compressor inverter module fault",
+                    "l1": "L1: DC bus low voltage (inverter)",
+                    "l2": "L2: DC bus high voltage",
+                    "l4": "L4: MCE fault",
+                    "l5": "L5: Zero speed protection",
+                    "l7": "L7: Phase sequence fault",
+                    "l8": "L8: Compressor frequency changed over 15 Hz in one second",
+                    "l9": "L9: Compressor frequency over 15 Hz from target"
+                }
+            },
+            "energy_consumption": {
+                "name": "Electricity consumption"
+            },
+            "heat_energy": {
+                "name": "Heat produced"
+            }
+        }
+    }
+}
