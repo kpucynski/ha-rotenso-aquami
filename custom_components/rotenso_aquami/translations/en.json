@@ -570,6 +570,12 @@
             },
             "heat_energy": {
                 "name": "Heat produced"
+            },
+            "cop": {
+                "name": "COP"
+            },
+            "lifetime_cop": {
+                "name": "Lifetime COP"
             }
         }
     }

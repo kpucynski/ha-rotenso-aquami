@@ -19,7 +19,8 @@ Every coffee helps cover the time spent reading Modbus tables, testing on real u
 - Temperatures: outdoor (T4), water inlet and outlet of the plate heat exchanger, total water outlet behind the backup heater (T1), hot water tank (T5) and compressor discharge. Suction, condenser, refrigerant liquid and gas and inverter module temperatures are disabled by default.
 - Set points: zone 1 water set point, the water target the climate curve calculates now, the climate curve number and the hot water tank set point.
 - Operating mode (off, cooling, heating), mode selected on the controller (auto, cool, heat) and the fast hot water state (not forced, forced on, forced off).
-- Electricity consumption and heat produced (kWh), the unit's own lifetime counters, ready for the Energy dashboard; their ratio is the seasonal COP.
+- Electricity consumption and heat produced (kWh), the unit's own lifetime counters, ready for the Energy dashboard.
+- COP: live, heat output divided by outdoor unit apparent power, and lifetime, heat produced divided by electricity consumed.
 - Compressor frequency, fan speed, water flow (m³/h), heat output (kW), compressor operating time, outdoor unit current, voltage and apparent power (voltage × current).
 - Power binary sensors for zone 1 and hot water; running, compressor, defrost, backup heater, tank heater, internal, external and hot water return pumps, the 3-way valve SV1, climate curve, silent mode, ECO, disinfection, hot water recirculation and anti-freeze.
 - Electricity price signal from the SG and EVU inputs (free, normal, high price) when smart grid is enabled.
@@ -72,6 +73,7 @@ Setup checks that the device reports itself as an air to water heat pump (regist
 - Installer settings are read on the first poll and then every 5 minutes.
 - Heat output is the unit's own figure (register 140, "ability of hydraulic module"). It agrees with water flow × temperature difference on the test unit.
 - Outdoor unit apparent power is voltage × current with 1 A resolution, not a measured active power; use an energy meter for consumption.
+- Live COP is an estimate: apparent power is at least the active power, the indoor unit and pumps are not included, and the 1 A resolution makes it jump at low load. It is unknown while the compressor stands, no current is measured or a backup heater runs (its heat is in the output, its power is not). For trends, use the lifetime COP or a statistics helper over the live one.
 - Energy counters (registers 143-146) and heater powers (247-254) exist only in newer controller editions; on older ones the integration skips them and creates no entities for them. The Aquami manual gives no unit for the counters; kWh follows the Midea MDV table of the same platform (R290 units count in 0.01 kWh and are not supported) and matches the test unit (lifetime consumption 30 563 kWh, heat 91 049 kWh after 18 510 compressor hours).
 - Not exposed: high and low pressure (116/117 read a constant 2100 kPa on the test unit) and DC bus values (scaling unclear in the manual).
 

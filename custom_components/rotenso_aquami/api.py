@@ -306,6 +306,29 @@ class AquamiStatus:
         """Return outdoor unit voltage x current in VA."""
         return self.outdoor_voltage * self.outdoor_current
 
+    @property
+    def cop(self) -> float | None:
+        """Return heat output over outdoor unit apparent power.
+
+        None while the compressor stands, no current is measured or a backup
+        heater runs: its heat counts in the output but its power does not.
+        """
+        if (
+            not self.compressor_frequency
+            or not self.outdoor_apparent_power
+            or self.backup_heater_1
+            or self.backup_heater_2
+        ):
+            return None
+        return round(self.heat_output * 1000 / self.outdoor_apparent_power, 2)
+
+    @property
+    def lifetime_cop(self) -> float | None:
+        """Return heat produced over electricity consumed since commissioning."""
+        if not self.energy_consumption or self.heat_energy is None:
+            return None
+        return round(self.heat_energy / self.energy_consumption, 2)
+
 
 def decode_settings(r: dict[int, int]) -> Settings:
     """Decode the settings registers."""

@@ -62,6 +62,8 @@ async def setup_integration(
         ("sensor.aquami_compressor_operating_time", "18429", "h"),
         ("sensor.aquami_electricity_consumption", "30563", "kWh"),
         ("sensor.aquami_heat_produced", "91049", "kWh"),
+        ("sensor.aquami_cop", "4.36", None),
+        ("sensor.aquami_lifetime_cop", "2.98", None),
         ("sensor.aquami_fault", "none", None),
         ("binary_sensor.aquami_zone_1", STATE_ON, None),
         ("binary_sensor.aquami_hot_water", STATE_ON, None),
@@ -129,7 +131,34 @@ async def test_older_controller_has_no_energy_entities(
     mock_client.async_get_status.return_value = status
     await _setup(hass, mock_config_entry)
     assert hass.states.get("sensor.aquami_electricity_consumption") is None
+    assert hass.states.get("sensor.aquami_lifetime_cop") is None
     assert hass.states.get("sensor.aquami_outdoor_temperature")
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"compressor_frequency": 0},
+        {"outdoor_current": 0},
+        {"backup_heater_1": True},
+        {"backup_heater_2": True},
+    ],
+)
+async def test_cop_unknown(
+    hass: HomeAssistant,
+    mock_client_class: MagicMock,
+    mock_client: MagicMock,
+    mock_config_entry: MockConfigEntry,
+    changes: dict[str, int | bool],
+) -> None:
+    """Test that COP is unknown when output and input do not match."""
+    status = make_status()
+    for name, value in changes.items():
+        setattr(status, name, value)
+    mock_client.async_get_status.return_value = status
+    await _setup(hass, mock_config_entry)
+    assert hass.states.get("sensor.aquami_cop").state == "unknown"
+    assert hass.states.get("sensor.aquami_lifetime_cop").state == "2.98"
 
 
 async def test_fitted_hardware_has_entities(

@@ -148,6 +148,8 @@ async def test_get_status(client: tuple[AquamiClient, MagicMock]) -> None:
 
     assert status.energy_consumption == 30563
     assert status.heat_energy == 91049
+    assert status.cop == 4.36
+    assert status.lifetime_cop == 2.98
 
     blocks = (
         SETTINGS_BLOCKS
@@ -188,6 +190,7 @@ async def test_older_controller(
     status = await api.async_get_status()
     assert status.energy_consumption is None
     assert status.heat_energy is None
+    assert status.lifetime_cop is None
     assert status.settings.backup_heater_1_power is None
     assert status.settings.dhw_heat_pump_max_time == 90
 

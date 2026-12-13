@@ -330,6 +330,21 @@ SENSORS: tuple[AquamiSensorDescription, ...] = (
         for key in ("energy_consumption", "heat_energy")
     ),
     AquamiSensorDescription(
+        key="cop",
+        translation_key="cop",
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=2,
+        value_fn=lambda data: data.cop,
+    ),
+    AquamiSensorDescription(
+        key="lifetime_cop",
+        translation_key="lifetime_cop",
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=2,
+        value_fn=lambda data: data.lifetime_cop,
+        exists_fn=lambda data: data.energy_consumption is not None,
+    ),
+    AquamiSensorDescription(
         key="outdoor_current",
         translation_key="outdoor_current",
         device_class=SensorDeviceClass.CURRENT,
