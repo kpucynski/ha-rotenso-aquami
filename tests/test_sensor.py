@@ -111,6 +111,7 @@ async def test_absent_hardware_has_no_entity(
         "zone2_water_setpoint",
         "zone2_water_temperature",
         "buffer_tank_upper_temperature",
+        "buffer_tank_lower_temperature",
     ):
         assert (
             entity_registry.async_get_entity_id("sensor", DOMAIN, f"{UNIQUE_ID}_{key}")
@@ -176,6 +177,37 @@ async def test_fitted_hardware_has_entities(
     assert hass.states.get("sensor.aquami_room_set_point").state == "24.0"
     assert hass.states.get("sensor.aquami_zone_2_water_set_point").state == "30"
     assert hass.states.get("sensor.aquami_zone_2_curve_water_target").state == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("registers", "upper", "lower"),
+    [
+        # Tbt1 enabled on the controller, Tbt2 absent (255 or 0)
+        ({211: 0x0082, 120: 36, 121: 255}, "36", None),
+        ({211: 0x0082, 120: 36, 121: 0}, "36", None),
+        # Tbt2 locked on the controller, but the unit reports it
+        ({211: 0x0082, 120: 36, 121: 31}, "36", "31"),
+        # both enabled
+        ({211: 0x1082, 120: 36, 121: 31}, "36", "31"),
+        ({211: 0x1082, 120: 36, 121: 255}, "36", "unknown"),
+    ],
+)
+async def test_buffer_tank_sensors(
+    hass: HomeAssistant,
+    mock_client_class: MagicMock,
+    mock_client: MagicMock,
+    mock_config_entry: MockConfigEntry,
+    registers: dict[int, int],
+    upper: str,
+    lower: str | None,
+) -> None:
+    """Test which buffer tank sensors get entities."""
+    mock_client.async_get_status.return_value = make_status(registers)
+    await _setup(hass, mock_config_entry)
+    state = hass.states.get("sensor.aquami_buffer_tank_upper_temperature")
+    assert state.state == upper
+    state = hass.states.get("sensor.aquami_buffer_tank_lower_temperature")
+    assert (state.state if state else None) == lower
 
 
 @pytest.mark.usefixtures("setup_integration")
