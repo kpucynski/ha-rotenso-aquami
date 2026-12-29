@@ -58,6 +58,12 @@ def _double_zone(data: AquamiStatus) -> bool:
     return data.settings.double_zone
 
 
+def _has_lower_buffer_sensor(data: AquamiStatus) -> bool:
+    # A single (non-cascade) unit can refuse to enable Tbt2 on the controller; go by its
+    # register then. Units without the sensor report no sensor (255) or 0 there.
+    return data.settings.tbt2_sensor or bool(data.buffer_tank_lower_temperature)
+
+
 def _temperature(key: str, **kwargs: Any) -> dict[str, Any]:
     return {
         "key": key,
@@ -170,7 +176,7 @@ SENSORS: tuple[AquamiSensorDescription, ...] = (
     AquamiSensorDescription(
         **_temperature("buffer_tank_lower_temperature"),
         value_fn=lambda data: data.buffer_tank_lower_temperature,
-        exists_fn=lambda data: data.settings.tbt2_sensor,
+        exists_fn=_has_lower_buffer_sensor,
     ),
     AquamiSensorDescription(
         **_temperature("discharge_temperature"),

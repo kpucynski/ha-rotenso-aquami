@@ -26,7 +26,7 @@ Every coffee helps cover the time spent reading Modbus tables, testing on real u
 - Electricity price signal from the SG and EVU inputs (free, normal, high price) when smart grid is enabled.
 - Fault: the current fault as the code shown on the controller with its meaning (for example `E8: Water flow failure`), and a problem binary sensor with the code, raw value and the last three faults as attributes.
 - Disabled by default, for diagnostics: the three previous faults, forced tank and backup heater states, compressor target frequency, expansion valve opening, and installer settings (hot water restart difference and heat pump time limit, disinfection temperature, tank and backup heater delays and outdoor temperatures, heating outdoor limits, backup and tank heater powers, the four points of the custom curve 9, and whether hot water, heating, cooling and smart grid are enabled).
-- Entities for hardware the installer settings mark as absent are not created: room temperature (Ta) and room set point, zone 2, Tw2 and buffer tank sensors (Tbt1, Tbt2), room thermostat requests, and the electricity signal without smart grid.
+- Entities for hardware the installer settings mark as absent are not created: room temperature (Ta) and room set point, zone 2, Tw2 and buffer tank sensors (Tbt1, Tbt2), room thermostat requests, and the electricity signal without smart grid. The lower buffer tank sensor (Tbt2) is also created when it is not enabled on the controller but its register holds a reading.
 
 Diagnostics download. The heat pump is polled every 30 seconds.
 
@@ -69,7 +69,8 @@ Setup checks that the device reports itself as an air to water heat pump (regist
 - Read-only: modes, set points, hot water and on/off cannot be changed from Home Assistant.
 - The unit reports temperatures in whole degrees Celsius.
 - The unit reports no serial number, so it is identified by gateway address and Modbus device ID. After changing either, remove and add the integration again.
-- Entities follow the installer settings read at setup. After enabling a room sensor, a second zone or smart grid on the controller, reload the integration.
+- Entities follow the installer settings read at setup. After enabling a room sensor, a buffer tank sensor, a second zone or smart grid on the controller, reload the integration.
+- Buffer tank: the upper sensor (Tbt1, port CN24) has to be enabled on the controller under **For serviceman → Input define**. Owners of single units report that the lower one (Tbt2, port CN16) cannot be switched on or works in a cascade only. Whether such a unit still reports its temperature in register 121 is not verified; without a reading there is no entity.
 - Installer settings are read on the first poll and then every 5 minutes.
 - Heat output is the unit's own figure (register 140, "ability of hydraulic module"). It agrees with water flow × temperature difference on the test unit.
 - Outdoor unit apparent power is voltage × current with 1 A resolution, not a measured active power; use an energy meter for consumption.
